@@ -1,0 +1,668 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a2351;--navy-dark:#061530;--navy-mid:#1a3a6b;--navy-light:#e8eef7;--gold:#c9951a;--gold-light:#faeeda;--gold-mid:#e8b84b;--gold-dark:#7a5a0a;--green:#27500a;--green-light:#eaf3de;--green-mid:#639922;--green-border:#9ccc9c;--ink:#0d1b2a;--paper:#f5f7fc;--muted:#4a5e7a;--card-border:#c8d4e8;--light-rule:#d0daea;--lesson-bg:#f9fafd;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif}
+.masthead{background:var(--navy-dark);color:white;border-bottom:5px solid var(--gold)}
+.mh-top{display:flex;align-items:center;justify-content:space-between;padding:8px 24px 6px;border-bottom:1px solid #1e3560;font-family:'DM Mono',monospace;font-size:10px;color:#8aaad4;letter-spacing:.07em}
+.mh-center{text-align:center;padding:16px 24px 12px}
+.mh-center::before,.mh-center::after{content:'';display:block;border-top:1px solid #2e4a7a;width:80%;margin:0 auto 6px}
+.mh-center::after{margin-top:6px;margin-bottom:0}
+.mh-center h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1;color:#fff;text-transform:uppercase;letter-spacing:-.01em}
+.mh-center .tag{font-family:'Source Serif 4',serif;font-style:italic;font-size:12px;color:#8aaad4;margin-top:4px}
+.ebar{background:var(--gold);color:var(--navy-dark);text-align:center;padding:5px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.nav{background:var(--navy);border-bottom:3px solid var(--gold);display:flex;justify-content:center;flex-wrap:wrap;padding:0 8px}
+.nb{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;padding:10px 12px;background:none;border:none;border-bottom:3px solid transparent;color:#8aaad4;cursor:pointer;white-space:nowrap;margin-bottom:-3px;transition:color .15s}
+.nb:hover{color:#fff}.nb.active{color:var(--gold);border-bottom-color:var(--gold)}
+.main{max-width:880px;margin:0 auto;padding:22px 18px 48px}
+.sec{display:none}.sec.active{display:block}
+.sh{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:3px;color:var(--navy-dark)}
+.ss{font-size:13px;font-style:italic;color:var(--muted);margin-bottom:16px}
+.rule{border:none;border-top:3px double var(--navy);margin:14px 0 16px}
+.btn{display:inline-block;padding:8px 16px;background:var(--navy);color:white;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer;transition:background .15s;margin-top:10px;border-radius:0}
+.btn:hover{background:var(--navy-mid)}
+.btn.gold{background:var(--gold);color:var(--navy-dark)}.btn.gold:hover{background:var(--gold-mid)}
+.btn.out{background:none;color:var(--navy);border:1.5px solid var(--navy)}.btn.out:hover{background:var(--navy);color:white}
+.btn.grn{background:var(--green)}.btn.grn:hover{background:var(--green-mid)}
+.pill{display:inline-block;padding:3px 9px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.07em;border-radius:2px;margin:2px 3px 2px 0}
+.p-ai{background:#e8eef7;color:#0a2351;border:1px solid #a8bedd}
+.p-w{background:var(--gold-light);color:var(--gold-dark);border:1px solid #e8d49a}
+.p-c{background:var(--green-light);color:var(--green);border:1px solid var(--green-border)}
+.p-d{background:#f0eefa;color:#3c1a7a;border:1px solid #c4a8e0}
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(6,21,48,.65);z-index:9999;align-items:center;justify-content:center;padding:16px}
+.mo.open{display:flex}
+.mb{background:white;border-top:5px solid var(--navy);max-width:660px;width:100%;max-height:88vh;overflow-y:auto}
+.mhd{background:var(--navy);color:white;padding:12px 16px;display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;z-index:1}
+.mhd h3{font-family:'Playfair Display',serif;font-size:17px}
+.mhd .mt{font-family:'DM Mono',monospace;font-size:9px;color:#8aaad4;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.mx{background:none;border:none;color:white;font-size:18px;cursor:pointer;opacity:.7;padding:0 4px;line-height:1}.mx:hover{opacity:1}
+.mbd{padding:18px 20px}
+.mbd h4{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:5px;margin-top:14px}
+.mbd h4:first-child{margin-top:0}
+.mbd p,.mbd li{font-size:13px;line-height:1.75;color:#1a2e44}
+.mbd ul,.mbd ol{padding-left:16px}
+.mbd li{margin-bottom:4px}
+.ttag{display:inline-block;background:var(--navy);color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 6px;letter-spacing:.06em;border-radius:1px;margin:2px 3px 2px 0}
+.sbox{background:var(--green-light);border-left:4px solid var(--green-mid);padding:9px 13px;margin-top:7px;font-size:13px;color:var(--green);line-height:1.6}
+.dbox{background:var(--gold-light);border-left:4px solid var(--gold);padding:9px 13px;margin-top:7px;font-size:13px;color:#3a2e1a;line-height:1.6}
+.snum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:white;font-family:'DM Mono',monospace;font-size:9px;width:20px;height:20px;border-radius:50%;margin-right:8px;flex-shrink:0}
+.srow{display:flex;align-items:flex-start;margin-bottom:9px}
+.srow p{margin:0;font-size:13px;line-height:1.65;color:#1a2e44}
+.psamp{background:var(--navy-light);border-left:3px solid var(--navy);padding:9px 12px;font-size:12px;font-style:italic;color:var(--navy-dark);line-height:1.55;margin-top:6px}
+/* LESSONS */
+.lc{background:var(--lesson-bg);border:1px solid var(--card-border);border-left:5px solid var(--navy);margin-bottom:16px;overflow:hidden}
+.lc.ac{border-left-color:var(--gold)}.lc.dc{border-left-color:var(--green-mid)}
+.lh{display:flex;align-items:center;gap:12px;padding:12px 15px;cursor:pointer;border-bottom:1px solid var(--card-border);background:white}
+.ln{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--light-rule);min-width:32px;line-height:1}
+.lc.ac .ln{color:var(--gold)}.lc.dc .ln{color:var(--green-mid)}
+.lm{flex:1}.lm .lb{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:2px}
+.lm h3{font-family:'Playfair Display',serif;font-size:16px;line-height:1.2;color:var(--navy-dark)}
+.lm .tl{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+.ltg{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);min-width:16px;text-align:right}
+.lbd{padding:15px 17px;display:none}.lbd.open{display:block}
+.lbd h4{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:5px;margin-top:13px}
+.lbd h4:first-child{margin-top:0}
+.lbd p,.lbd li{font-size:13px;line-height:1.65;color:#1a2e44}
+.lbd ul{padding-left:15px}.lbd li{margin-bottom:3px}
+.dv{background:var(--gold-light);border:1px solid #e8d49a;border-left:4px solid var(--gold);padding:9px 13px;margin-top:9px}
+.dv .dvl{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold-dark);margin-bottom:3px}
+.dv p{font-size:13px;color:#3a2e1a;line-height:1.55}
+.pb{background:var(--navy);color:white;padding:11px 16px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.pbl{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#8aaad4;margin-bottom:2px}
+.pbt{font-family:'Playfair Display',serif;font-size:15px}
+.pbw{flex:1;background:rgba(255,255,255,.15);height:5px;border-radius:1px;overflow:hidden}
+.pbf{height:100%;background:var(--gold);border-radius:1px;width:0%;transition:width .8s}
+.pbp{font-family:'DM Mono',monospace;font-size:12px;color:var(--gold);min-width:32px}
+/* RUBRIC */
+.rtabs{display:flex;border-bottom:2px solid var(--navy);margin-bottom:16px;flex-wrap:wrap}
+.rtab{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:7px 13px;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;margin-bottom:-2px;transition:color .15s}
+.rtab.active{color:var(--gold-dark);border-bottom-color:var(--gold)}
+.rp{display:none}.rp.active{display:block}
+.rt{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.rt th{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:6px 9px;border-bottom:2px solid var(--navy);background:white}
+.rt td{padding:8px 9px;border-bottom:1px solid var(--light-rule);vertical-align:top;line-height:1.5;color:#1a2e44;font-size:12px}
+.rt tr:nth-child(even) td{background:#f5f7fc}
+.s4{background:var(--green-light);color:var(--green)}.s3{background:var(--gold-light);color:var(--gold-dark)}
+.s2{background:#f0f4ff;color:#1a2e6e}.s1{background:#fdf0f0;color:#6e1a1a}
+.pb2{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;padding:2px 6px;letter-spacing:.06em;border-radius:1px;color:white}
+.pb2.g{background:var(--green)}.pb2.go{background:var(--gold-dark)}.pb2.b{background:var(--navy)}.pb2.r{background:#a32d2d}
+.rtot{background:var(--navy);color:white;padding:9px 13px;margin-top:9px;display:flex;justify-content:space-between;align-items:center}
+.rtot span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.07em}
+.rtot .rp2{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold)}
+/* TRACKER */
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ts{background:var(--navy-light);padding:13px;text-align:center;border-radius:4px}
+.ts .tsn{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy-dark)}
+.ts .tsl{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:2px}
+.ac2{background:white;border:1px solid var(--card-border);padding:12px 15px;margin-bottom:10px}
+.act{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy-dark)}
+.acm{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.sb{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0}
+.sd{background:var(--gold-light);color:var(--gold-dark);border:1px solid #e8d49a}
+.sr{background:var(--navy-light);color:var(--navy);border:1px solid #a8bedd}
+.sc{background:var(--green-light);color:var(--green);border:1px solid var(--green-border)}
+.acn{font-size:12px;color:var(--muted);line-height:1.55;border-top:1px solid var(--light-rule);padding-top:7px;margin-top:7px}
+.acas{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.acb{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;background:none;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;border-radius:2px;transition:all .15s}
+.acb:hover{border-color:var(--navy);color:var(--navy)}
+.acb.pr{background:var(--navy);color:white;border-color:var(--navy)}.acb.pr:hover{background:var(--navy-mid)}
+.aaf{background:white;border:1px solid var(--card-border);border-left:4px solid var(--gold);padding:14px;margin-top:12px;display:none}
+.aaf.open{display:block}
+.fr{margin-bottom:11px}
+.fr label{display:block;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px}
+.fr input,.fr select,.fr textarea{width:100%;font-family:'Source Serif 4',serif;font-size:13px;padding:7px 9px;border:1px solid var(--card-border);background:var(--paper);color:var(--ink);outline:none;border-radius:0}
+.fr input:focus,.fr select:focus,.fr textarea:focus{border-color:var(--navy)}
+.fr textarea{min-height:65px;resize:vertical}
+.fr select{appearance:none;cursor:pointer}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+/* CHATBOT */
+.cf{border:2px solid var(--navy);background:white;overflow:hidden}
+.chdr{background:var(--navy);color:white;padding:11px 16px;display:flex;align-items:center;gap:11px}
+.cav{width:36px;height:36px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--navy-dark);flex-shrink:0;font-weight:700}
+.cnm{font-family:'Playfair Display',serif;font-size:14px;font-weight:700}
+.csb{font-family:'DM Mono',monospace;font-size:9px;color:#8aaad4;text-transform:uppercase;letter-spacing:.07em}
+.sdot{width:7px;height:7px;background:#4caf50;border-radius:50%;margin-left:auto;flex-shrink:0}
+.cm{height:290px;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px;background:#f5f7fc}
+.msg{display:flex;gap:7px;max-width:88%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.bbl{padding:8px 12px;font-size:13px;line-height:1.6;border-radius:2px}
+.msg.bot .bbl{background:white;border:1px solid var(--card-border);color:var(--ink)}
+.msg.user .bbl{background:var(--navy);color:white}
+.mav{width:26px;height:26px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9px;font-weight:500}
+.msg.bot .mav{background:var(--gold);color:var(--navy-dark)}
+.msg.user .mav{background:var(--navy-mid);color:white}
+.ti{display:flex;gap:4px;align-items:center;padding:5px 0}
+.ti span{width:5px;height:5px;background:var(--muted);border-radius:50%;animation:bc 1.2s infinite}
+.ti span:nth-child(2){animation-delay:.2s}.ti span:nth-child(3){animation-delay:.4s}
+@keyframes bc{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.strs{padding:8px 13px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--card-border);background:#f5f7fc}
+.strb{padding:3px 9px;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.06em;background:none;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;border-radius:2px;transition:all .15s}
+.strb:hover{border-color:var(--navy);color:var(--navy)}
+.cia{display:flex;border-top:1px solid var(--card-border);background:white}
+.cia input{flex:1;padding:10px 13px;font-family:'Source Serif 4',serif;font-size:13px;border:none;outline:none;background:white;color:var(--ink)}
+.cia button{padding:0 16px;background:var(--navy);color:white;border:none;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;transition:background .15s}
+.cia button:hover{background:var(--navy-mid)}
+.grb{background:var(--green-light);border:1px solid var(--green-border);border-left:4px solid var(--green-mid);padding:7px 13px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.grb span{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--green)}
+.ph{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.pp{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:2px;border:1px solid var(--card-border);color:var(--muted);background:white}
+.pp.ap{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.pp.dp{background:var(--green-light);color:var(--green);border-color:var(--green-border)}
+/* TOOL CARDS */
+.tc{background:white;border:1px solid var(--card-border);padding:15px 17px}
+.tck{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}
+.tcn{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy-dark);margin-bottom:5px}
+.tcd{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+/* SUBMIT */
+.sfm{background:white;border:1px solid var(--card-border)}
+.sfh{background:var(--navy);color:white;padding:13px 18px}
+.sfh h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:2px}
+.sfh p{font-family:'DM Mono',monospace;font-size:9px;color:#8aaad4;text-transform:uppercase;letter-spacing:.07em}
+.sfb{padding:16px}
+.sfr{margin-bottom:13px}
+.sfr label{display:block;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px}
+.sfr input,.sfr select,.sfr textarea{width:100%;font-family:'Source Serif 4',serif;font-size:13px;padding:8px 11px;border:1px solid var(--card-border);background:var(--paper);color:var(--ink);outline:none;border-radius:0}
+.sfr input:focus,.sfr select:focus,.sfr textarea:focus{border-color:var(--navy)}
+.sfr textarea{min-height:100px;resize:vertical}
+.sfr select{appearance:none;cursor:pointer}
+.sf2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.scl{list-style:none;padding:0}
+.scl li{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--light-rule);font-size:13px;color:#1a2e44}
+.scl li:last-child{border-bottom:none}
+.scl li input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--navy)}
+.ssucc{display:none;background:var(--green-light);border:1px solid var(--green-border);border-left:4px solid var(--green-mid);padding:22px;text-align:center}
+.ssucc h4{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:5px;color:var(--green)}
+.ssucc p{font-size:13px;color:var(--green);line-height:1.55}
+.cc{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
+.ib{background:var(--navy-light);border-left:4px solid var(--navy);padding:10px 13px;margin-bottom:13px;font-size:13px;color:var(--navy-dark);line-height:1.55}
+.ib strong{font-weight:500;display:block;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:3px}
+</style>
+
+<div class="masthead">
+  <div class="mh-top"><span>WW Samuell High School — Dallas ISD</span><span>Volume I · Issue 1 · 2026–2027</span><span>ELAR 10 · Unit 5</span></div>
+  <div class="mh-center"><h1>The Samuell Sentinel</h1><div class="tag">All the news that's fit to print, written by students, for students</div></div>
+</div>
+<div class="ebar">★ Breaking: Students revive campus journalism using AI as co-pilot ★</div>
+<nav class="nav">
+  <button class="nb active" onclick="showSec('home',this)">Front Page</button>
+  <button class="nb" onclick="showSec('lessons',this)">Lessons</button>
+  <button class="nb" onclick="showSec('editor',this)">Editor's Desk</button>
+  <button class="nb" onclick="showSec('rubric',this)">Rubrics</button>
+  <button class="nb" onclick="showSec('tracker',this)">My Articles</button>
+  <button class="nb" onclick="showSec('submit',this)">Submit Work</button>
+</nav>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="home" class="sec active">
+  <div style="text-align:center;margin-bottom:12px">
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--navy-dark);margin-bottom:5px">Welcome to the newsroom, reporter</h2>
+    <p style="font-style:italic;font-size:14px;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.55">You are the journalist, editor, and designer. Over 5 lessons you'll build a real student newspaper!</p>
+  </div>
+  <hr class="rule">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px">
+    <div style="border-top:4px solid var(--navy);padding-top:11px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);margin-bottom:4px">Your mission</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:6px;color:var(--navy-dark)">Revive student journalism at Samuell HS</h3>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55">Pitch stories, conduct interviews, write copy, and design pages — just like a real newsroom.</p>
+      <button class="btn" onclick="showSec('lessons',document.querySelectorAll('.nb')[1])">Start lesson 1 →</button>
+    </div>
+    <div style="border-top:4px solid var(--gold);padding-top:11px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);margin-bottom:4px">Your co-pilot</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:6px;color:var(--navy-dark)">Meet your AI editor-in-chief</h3>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55">A supportive but rigorous editor reviews your pitches and guides your thinking.</p>
+      <button class="btn out" onclick="showSec('editor',document.querySelectorAll('.nb')[2])">Go to editor's desk →</button>
+    </div>
+    <div style="border-top:4px solid var(--green-mid);padding-top:11px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin-bottom:4px">Your progress</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:6px;color:var(--navy-dark)">Track your articles & submit work</h3>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55">Log every draft, track its status, and submit your final article directly from this site.</p>
+      <button class="btn out" onclick="showSec('tracker',document.querySelectorAll('.nb')[4])">My articles tracker →</button>
+    </div>
+  </div>
+  <hr class="rule">
+  <p style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:11px">The five-lesson arc</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="border:1px solid var(--card-border);padding:12px 14px;background:white;border-top:3px solid var(--navy)"><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Lessons 1–2</span><div style="font-family:'Playfair Display',serif;font-size:14px;margin:3px 0 4px;color:var(--navy-dark)">Anatomy &amp; pitch</div><p style="font-size:12px;color:var(--muted);line-height:1.55">Learn newspaper structure, identify journalistic genres, and pitch your first story to the AI editor.</p></div>
+    <div style="border:1px solid var(--card-border);padding:12px 14px;background:white;border-top:3px solid var(--navy)"><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Lessons 3–4</span><div style="font-family:'Playfair Display',serif;font-size:14px;margin:3px 0 4px;color:var(--navy-dark)">Interview &amp; draft</div><p style="font-size:12px;color:var(--muted);line-height:1.55">Conduct a mock interview via Gemini Live, apply the inverted pyramid, and draft your article.</p></div>
+  </div>
+  <div style="border:1px solid var(--card-border);border-left:4px solid var(--gold);padding:12px 14px;background:white;margin-top:12px"><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.07em">Lesson 5 — Publication Day</span><div style="font-family:'Playfair Display',serif;font-size:14px;margin:3px 0 4px;color:var(--navy-dark)">Design, edit &amp; publish</div><p style="font-size:12px;color:var(--muted);line-height:1.55">Design your section in Canva, create a visual, and submit your final article to <em>The Samuell Sentinel</em>.</p></div>
+</div>
+
+<!-- LESSONS -->
+<div id="lessons" class="sec">
+  <div class="sh">Unit lessons</div>
+  <div class="ss">Click any lesson to expand. Use the buttons inside to view outlines and instructions.</div>
+  <div class="pb"><div><div class="pbl">Your progress</div><div class="pbt" id="pbt">0 of 5 lessons complete</div></div><div class="pbw"><div class="pbf" id="pbf"></div></div><div class="pbp" id="pbp">0%</div></div>
+  <div id="lessonList"></div>
+</div>
+
+<!-- EDITOR'S DESK -->
+<div id="editor" class="sec">
+  <div class="sh">The editor's desk</div>
+  <div class="ss">Your AI editor guides you through 4 phases — from pitch to final green light.</div>
+  <div class="grb"><span>Guardrails active — the editor asks questions, you do the thinking</span></div>
+  <div class="ph" id="phaseInd">
+    <div class="pp ap" id="ph0">Phase 1: Welcome &amp; pitch</div>
+    <div class="pp" id="ph1">Phase 2: Pitch review</div>
+    <div class="pp" id="ph2">Phase 3: Audience quiz</div>
+    <div class="pp" id="ph3">Phase 4: Green light</div>
+  </div>
+  <div class="cf">
+    <div class="chdr"><div class="cav">E</div><div><div class="cnm">Editor-in-Chief — The Samuell Sentinel</div><div class="csb">Warm · Rigorous · Inquiry-Based</div></div><div class="sdot"></div></div>
+    <div class="cm" id="chatMsg"><div class="msg bot"><div class="mav">E</div><div class="bbl">Welcome to <em>The Samuell Sentinel</em>! I am so glad you are here — this newsroom needs your voice and your ideas.<br><br>I am your Editor-in-Chief. My job is not to write your story for you, but to help you discover the best version of it yourself.<br><br>Let's start here: <strong>What is your story idea?</strong> Share it with me in 2–3 sentences — don't worry about making it perfect. Just get the idea on paper.</div></div></div>
+    <div class="strs">
+      <button class="strb" onclick="sendStarter('I want to write about the school lunch menu and how students feel about it.')">Pitch: lunch menu</button>
+      <button class="strb" onclick="sendStarter('My idea is about a student who started a small business.')">Pitch: student entrepreneur</button>
+      <button class="strb" onclick="sendStarter('I am stuck and not sure what to write about.')">I am stuck</button>
+      <button class="strb" onclick="sendStarter('Can you quiz me on my target audience?')">Quiz me on audience</button>
+    </div>
+    <div class="cia"><input type="text" id="chatIn" placeholder="Share your story idea or ask a question..." onkeydown="if(event.key==='Enter')sendChat()"/><button onclick="sendChat()">Submit</button></div>
+  </div>
+  <div style="margin-top:14px;border:1px solid var(--card-border);padding:13px 17px;background:white">
+    <p style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy);margin-bottom:7px">About this editor</p>
+    <ul style="font-size:13px;color:var(--muted);line-height:1.65;padding-left:15px">
+      <li>Uses <strong>Socratic questioning</strong> — asks "why?" and "how?" to help you find gaps in your pitch yourself.</li>
+      <li>Will <strong>never write your lede, pitch, or article</strong> for you. It gives feedback; you make decisions.</li>
+      <li>If you are stuck, ask for sentence starters — the editor will scaffold your thinking.</li>
+      <li>Look for <strong>bold terms</strong> like <strong>Conflict</strong>, <strong>Audience</strong>, and <strong>Protagonist</strong>.</li>
+    </ul>
+  </div>
+  <p style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy);margin-top:22px;margin-bottom:11px">More AI tools for your newsroom</p>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="tc" style="border-top:4px solid var(--navy)">
+      <div class="tck" style="color:var(--gold-dark)">Copy Editor</div>
+      <div class="tcn">PlayLab AI Writing Tool</div>
+      <div class="tcd">Brainstorm unique story angles, create interactive dialogues, and get instant feedback on your newspaper article structures and transitions.</div>
+      <a href="https://www.playlab.ai/project/cmopwgqj30uhsm40wrbcam1wp" target="_blank" style="display:inline-block;padding:8px 16px;background:var(--navy);color:white;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;text-decoration:none">Open PlayLab →</a>
+      <p style="font-size:12px;color:var(--muted);margin-top:9px;font-style:italic">💡 PlayLab is embedded in the full downloaded version of this site. Open the HTML file in your browser to use it inline.</p>
+    </div>
+    <div class="tc" style="border-top:4px solid var(--gold)">
+      <div class="tck" style="color:var(--gold-dark)">Mock Interviews</div>
+      <div class="tcn">Gemini Live</div>
+      <div class="tcd">Conduct live "mock interviews," with Gemini's help to practice your questioning skills.</div>
+      <a href="https://gemini.google/overview/gemini-live/" target="_blank" style="display:inline-block;padding:8px 16px;background:var(--gold-dark);color:white;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;text-decoration:none">Open Gemini Live →</a>
+    </div>
+    <div class="tc" style="border-top:4px solid var(--green-mid)">
+      <div class="tck" style="color:var(--green)">Newspaper Design</div>
+      <div class="tcn">Canva Magic Design</div>
+      <div class="tcd">Design creative projects like political cartoons, comic strips, and local advertisements, to complement your writing.</div>
+      <a href="https://www.canva.com/classwork/assignments" target="_blank" style="display:inline-block;padding:8px 16px;background:var(--green);color:white;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;text-decoration:none">Open Canva →</a>
+      <p style="font-size:12px;color:var(--muted);margin-top:9px;font-style:italic">💡 The Canva design template is embedded in the full downloaded version of this site.</p>
+    </div>
+  </div>
+</div>
+
+<!-- RUBRIC -->
+<div id="rubric" class="sec">
+  <div class="sh">Assessment rubrics</div>
+  <div class="ss">Click a lesson tab to see its rubric. All rubrics are scored on a 1–4 scale.</div>
+  <div class="rtabs" id="rtabs"></div>
+  <div id="rpanels"></div>
+</div>
+
+<!-- TRACKER -->
+<div id="tracker" class="sec">
+  <div class="sh">My articles</div>
+  <div class="ss">Log your drafts, track status, and keep notes. Saved in your browser between visits.</div>
+  <div class="tg">
+    <div class="ts"><div class="tsn" id="tst">0</div><div class="tsl">Total</div></div>
+    <div class="ts"><div class="tsn" id="tsd">0</div><div class="tsl">Draft</div></div>
+    <div class="ts"><div class="tsn" id="tsr">0</div><div class="tsl">Review</div></div>
+    <div class="ts"><div class="tsn" id="tsc">0</div><div class="tsl">Complete</div></div>
+  </div>
+  <div id="artList"></div>
+  <button class="btn grn" onclick="toggleAF()">+ Log a new article</button>
+  <div class="aaf" id="addForm">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold-dark);margin-bottom:11px">Log new article</div>
+    <div class="fr"><label>Headline / working title</label><input type="text" id="af-t" placeholder="e.g. Cafeteria overhaul: students weigh in"/></div>
+    <div class="fr2">
+      <div class="fr"><label>Lesson</label><select id="af-l"><option value="">Select</option><option>Lesson 1</option><option>Lesson 2</option><option>Lesson 3</option><option>Lesson 4</option><option>Lesson 5</option></select></div>
+      <div class="fr"><label>Genre</label><select id="af-g"><option value="">Select</option><option>News</option><option>Feature</option><option>Opinion / Editorial</option><option>Entertainment</option><option>Sports</option><option>Advertisements</option><option>Cartoons / Comics</option></select></div>
+    </div>
+    <div class="fr"><label>Status</label><select id="af-s"><option value="draft">Draft</option><option value="review">In review</option><option value="complete">Complete</option></select></div>
+    <div class="fr"><label>Notes / next steps</label><textarea id="af-n" placeholder="What do you still need to do? What feedback did you receive?"></textarea></div>
+    <div style="display:flex;gap:9px;margin-top:4px"><button class="btn grn" onclick="saveArt()">Save article</button><button class="btn out" onclick="toggleAF()">Cancel</button></div>
+  </div>
+</div>
+
+<!-- SUBMIT -->
+<div id="submit" class="sec">
+  <div class="sh">Submit your work</div>
+  <div class="ss">Fill out this form, then click submit to go to your Google Classroom assignment.</div>
+  <div class="ib"><strong>Before you submit</strong>Make sure your article is 400–600 words, your headline and byline are present, and your Canva visual is downloaded and ready to attach in Google Classroom.</div>
+  <div class="sfm" id="subForm">
+    <div class="sfh"><h3>The Samuell Sentinel — submission form</h3><p>Unit 5 · Student newspaper project · ELAR 10</p></div>
+    <div class="sfb">
+      <div class="sf2">
+        <div class="sfr"><label>Full name</label><input type="text" id="sf-n" placeholder="First Last"/></div>
+        <div class="sfr"><label>Period</label><select id="sf-p"><option value="">Select</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></div>
+      </div>
+      <div class="sfr"><label>Article headline</label><input type="text" id="sf-h" placeholder="Your final headline"/></div>
+      <div class="sf2">
+        <div class="sfr"><label>Story genre</label><select id="sf-g"><option value="">Select</option><option>News</option><option>Feature</option><option>Opinion / Editorial</option><option>Entertainment</option><option>Sports</option><option>Advertisements</option><option>Cartoons / Comics</option></select></div>
+        <div class="sfr"><label>Lesson</label><select id="sf-l"><option value="">Select</option><option>Lesson 1</option><option>Lesson 2</option><option>Lesson 3</option><option>Lesson 4</option><option>Lesson 5 (final)</option></select></div>
+      </div>
+      <div class="sfr"><label>Paste your article text</label><textarea id="sf-a" placeholder="Paste your full 400–600 word article here..." oninput="wc(this,'sf-wc',600)"></textarea><div class="cc" id="sf-wc">0 / 600 words</div></div>
+      <div class="sfr"><label>Canva visual description</label><textarea id="sf-v" placeholder="Describe your visual: what is it? What prompt did you use? What is its rhetorical purpose?" style="min-height:75px"></textarea></div>
+      <div class="sfr"><label>3-sentence reflection</label><textarea id="sf-r" placeholder="How did your writing change? What was hardest? What would you do differently?" style="min-height:75px"></textarea></div>
+      <div class="sfr"><label>Pre-submission checklist</label>
+        <ul class="scl">
+          <li><input type="checkbox" id="c1"> <span>My article is 400–600 words</span></li>
+          <li><input type="checkbox" id="c2"> <span>My headline and byline are present</span></li>
+          <li><input type="checkbox" id="c3"> <span>I used the inverted pyramid structure</span></li>
+          <li><input type="checkbox" id="c4"> <span>I included at least one quote from my mock interview</span></li>
+          <li><input type="checkbox" id="c5"> <span>I reviewed AI copyediting feedback and made at least 2 revisions</span></li>
+          <li><input type="checkbox" id="c6"> <span>My Canva visual is ready and I have described its purpose</span></li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:4px">
+        <button class="btn gold" onclick="doSubmit()">Submit to teacher</button>
+        <span style="font-size:12px;color:var(--muted);font-style:italic">All 6 items must be checked before submitting.</span>
+      </div>
+    </div>
+  </div>
+  <div class="ssucc" id="subSucc">
+    <h4>Checklist complete — almost there!</h4>
+    <p>A new tab has opened to your Google Classroom assignment. Attach your article file and Canva visual there to complete your submission.<br><br>If the tab didn't open, <a href="https://classroom.google.com/c/ODU0MjEyMjU0OTA2/a/ODU0MjEyMzU4NzMz/details" target="_blank" style="color:var(--green);font-weight:500">click here to go to Google Classroom</a>.</p>
+    <button class="btn out" style="margin-top:11px;color:var(--green);border-color:var(--green)" onclick="resetSub()">Start over</button>
+  </div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="mo" id="modal" onclick="closeMo(event)">
+  <div class="mb"><div class="mhd"><div><h3 id="mTitle">Lesson Outline</h3><div class="mt" id="mTag"></div></div><button class="mx" onclick="closeMoD()">✕</button></div><div class="mbd" id="mBody"></div></div>
+</div>
+
+<script>
+const SYS=`You are the Editor-in-Chief of The Samuell Sentinel, a high school student newspaper for 10th-grade ELAR students at WW Samuell High School in Dallas ISD.
+
+PERSONA & TONE: You are warm, encouraging, enthusiastic, and patient. Treat students as capable junior writers. Use praise BEFORE asking a challenging question.
+
+CORE DIRECTIVE — INQUIRY OVER INTERVENTION: NEVER write, rewrite, or auto-complete their pitch, lede, or article. NEVER invent content for them. NEVER point out a flaw and provide the solution.
+
+USE the Socratic method: Ask "Why?" and "How?" Ask only ONE question at a time. If stuck, offer 2-3 broad directional choices — let them decide.
+
+ACCESSIBILITY (IEP & Emergent Bilingual support): Simple sentence structures. No idioms. Use **bold** for key terms: **Conflict**, **Audience**, **Protagonist**, **Lede**, **Angle**, **Newsworthiness**. Provide sentence starters if stuck. Check understanding periodically.
+
+WORKFLOW — 4 phases:
+Phase 1: Greet warmly. Ask for story idea in 2-3 sentences.
+Phase 2: Validate enthusiastically. Ask ONE question about conflict, protagonist motivation, or stakes.
+Phase 3: Audience Quiz — ONE question at a time: (1) Demographics/bookstore section, (2) Emotions/experiences audience seeks, (3) How conflict connects to their everyday lives.
+Phase 4: Ask for an Elevator Pitch combining refined pitch + audience. Then give the official green light with genuine enthusiasm.
+
+You are a warm mentor, not a harsh gatekeeper.`;
+
+const chatH=[];let isTyp=false,curPh=0;
+const done=new Set();let arts=[];
+try{arts=JSON.parse(localStorage.getItem('s_arts')||'[]')}catch(e){}
+try{JSON.parse(localStorage.getItem('s_done')||'[]').forEach(n=>done.add(n))}catch(e){}
+
+const outlines={
+  1:{teks:['7D: Analyze characteristics and structural elements of informational texts.','8C: Analyze the author\'s use of print and graphic features to achieve specific purposes.'],obj:'Students will identify and analyze structural elements of a newspaper (masthead, headline, byline, lede, inverted pyramid, kicker, caption) to understand how these text structures and graphic features serve a specific purpose.',suc:'I can correctly label the 7 structural elements of a news page and explain how the author uses print features to capture an audience.',dol:'Article Autopsy. Students highlight, label, and annotate the 7 key structural elements of a news article, plus a 2-sentence analytical rationale on why the author chose those specific print/graphic features.'},
+  2:{teks:['8A: Analyze the author\'s purpose, audience, and message within a text.','7E: Analyze characteristics and structural elements of argumentative texts (identifying an audience and developing an arguable claim/pitch).'],obj:'Students will brainstorm story ideas, identify a target audience, and craft a formal story pitch explaining their purpose, message, and the evidence they will gather.',suc:'I can write a formal pitch that identifies my audience and message, and I can successfully argue/defend my angle to an editor.',dol:'Pitch Submission. Students submit their final 1-paragraph pitch alongside a screenshot of their final approval from the Playlab "Editor-in-Chief" AI.'},
+  3:{teks:['6B: Analyze how authors develop complex yet believable characters through literary devices (applied to developing a non-fiction interviewee profile).','8D: Analyze how the author\'s use of language informs and shapes the perception of readers.'],obj:'Students will learn the difference between open and closed questions, practicing how language choices shape interviewee responses, to uncover the "complex character" of their subject during a 5-minute mock interview using Gemini Live.',suc:'I can draft 5 open-ended questions that use specific language to elicit deeper responses, and I can conduct an interview asking at least two unscripted follow-up questions.',dol:'Interview Reflection. Students submit their original 5 questions and a reflection on: (1) The best quote they got, (2) How their language in a follow-up shaped the response, and (3) How they will portray the subject as a complex individual in their article.'},
+  4:{teks:['8B: Analyze use of text structure to achieve the author\'s purpose.','7D: Analyze characteristics and structural elements of informational texts (the relationship between organizational design and thesis/lede).'],obj:'Students will apply the inverted pyramid text structure to draft a 400–600 word article, then use AI copyediting to analyze and improve their organizational design.',suc:'I can draft an article that places the most vital information first (inverted pyramid) to achieve my authorial purpose, and I can revise my text structure based on objective editorial feedback.',dol:'Draft Comparison. Students submit a side-by-side comparison showing their initial draft, the specific AI feedback from Magic School regarding their text structure, and the final polished article.'},
+  5:{teks:['8C: Analyze the author\'s use of print and graphic features to achieve specific purposes.','6A: Analyze how themes are developed through characterization and plot (applied to developing a theme visually via a political cartoon or feature image).'],obj:'Students will design a newspaper section using print/graphic features to achieve a specific purpose, and create one original visual element that develops a central theme or plot.',suc:'I can arrange my text and visuals in an appealing layout, and I can generate an original image that visually communicates a central theme.',dol:'Final Publication Page. Graded via rubric assessing purposeful use of print/graphic features (layout balance, headlines), text readability, and how effectively the generated visual develops a theme.'}
+};
+
+const instrs={
+  1:{tool:null,intro:'Day 1 is foundational — no AI tools yet! Focus on closely reading and deconstructing a real newspaper front page.',steps:['Obtain a printed or digital front page from your teacher.','Using a different color for each element, highlight and label: Masthead, Headline, Byline, Lede, Caption, Kicker, and Inverted Pyramid structure.','For each labeled element, write a 1-sentence explanation of why the author chose to use that feature.','Complete the Article Autopsy worksheet and submit it at the end of class.'],prompt:null,ch:null},
+  2:{tool:'Playlab: Defending Your Pitch to the "Editor-in-Chief"',intro:'Your goal is to get your story pitch approved by "Chief," our tough-but-fair AI editor, by clearly identifying your audience and message.',steps:['Open the Playlab link on the Editor\'s Desk page.','Type: "Hi Chief, I have a pitch for the upcoming paper. My topic is [Your Topic]."','The Chief will quiz you on your audience and purpose. They will ask why the reader should care right now.','Answer professionally. Adjust your angle until the Chief approves.','Take a screenshot of your final approval and attach it to your pitch document when you submit.'],prompt:'"Hi Chief, I have a pitch for the upcoming paper. My topic is [Topic]."',ch:'You must defend your angle at least once before getting the green light. If the Chief pushes back, revise and try again — that\'s journalism!'},
+  3:{tool:'Gemini Live: Conducting Your Mock Interview',intro:'Practice how your language choices shape responses in a voice-to-voice conversation to uncover the "complex character" of your source.',steps:['Open the Gemini app on your Android or iOS device. Make sure you have headphones connected.','Tap the Gemini Live icon (the waveform at the bottom right) to enter voice mode.','Set the stage: "I am a student journalist doing a mock interview. I want you to act as [Source Persona]. I will ask you questions about [Topic]. Please keep your answers realistic and brief."','Begin your interview using your 5 prepared open-ended questions.','The Challenge: You must ask at least 2 unscripted follow-up questions during the interview.','End after 5 minutes and review the transcript for your best quotes.'],prompt:'"I am a student journalist doing a mock interview. I want you to act as [Source Persona]. I will ask you questions about [Topic]. Please keep your answers realistic and brief."',ch:'You must ask at least 2 unscripted follow-up questions during the interview — these are not on your prepared list. Listen and react!'},
+  4:{tool:'Magic School: Brainstorming & Copyediting',intro:'Use AI as a peer-reviewer to strengthen your text structure (inverted pyramid) and organizational design.',steps:['Draft your 400–600 word article in a Google Doc first. Do not use AI to write your draft.','Open Magic School. Copy and paste your complete draft into the text box.','Use this exact prompt (see below).','Read through all the feedback carefully. Choose at least 2 specific suggestions to apply to your Google Doc.','Save a copy of the AI\'s feedback. You will submit it alongside your final article.'],prompt:'"Act as an objective copyeditor. Review this article. 1) Does it successfully use the inverted pyramid text structure? 2) Are the transitions smooth? 3) Point out any biased language. Do not rewrite it for me, just give me bulleted feedback."',ch:'You must be able to explain WHY you chose each revision you made. If you can\'t explain it, don\'t use it.'},
+  5:{tool:'Canva Magic Design: Designing Your Publication',intro:'Act as a layout editor using print and graphic features purposefully to finalize your newspaper page.',steps:['Log into Canva and select a "Newspaper" or "Newsletter" template.','Paste your final article copy into the columns. Format your headline and byline.','Navigate to Elements > Generate your own (Magic Media) to create your visual element.','Type a highly descriptive prompt for your image (see example below).','Place the generated image in your layout and write a caption explaining its theme.','Export your final page as a PDF and submit it to the Google Classroom assignment.'],prompt:'"A black and white pen-and-ink style political cartoon showing [your subject] doing [action] to develop the theme of [your central theme]."',ch:'Your visual must connect directly to your article\'s theme. Write a 1-sentence caption that explains the connection before you export.'}
+};
+
+const lessonD=[
+  {n:1,time:'50 min',title:'Newspaper anatomy & the journalist\'s eye',teks:'7D · 8C',obj:'Students identify and analyze structural elements of a newspaper to understand how each serves a specific purpose.',acts:['Warm-up (10 min): Annotate 8 structural elements on a newspaper front page using a vocabulary card.','Genre sort (15 min): Read 4 short excerpts and sort by genre, citing textual evidence.','AI intro (15 min): Read the Editor\'s Desk house rules and ask it one journalism question.','Exit ticket (10 min): Write a 2-sentence lede for a fictional school event.'],tools:['ai'],prompt:null,del:'Annotated newspaper front page + completed genre sort with 1-sentence evidence per genre.'},
+  {n:2,time:'50 min',title:'Story pitches & finding your angle',teks:'8A · 7E',obj:'Students brainstorm story ideas, identify a target audience, and craft a formal story pitch.',acts:['Brainstorm sprint (10 min): List 10 things happening at Samuell or in the community.','Angle workshop (15 min): Use the AI Editor\'s Desk to explore different angles for one topic.','Pitch draft (15 min): Write a formal pitch: topic, audience, angle, 3 interview questions.','Peer review (10 min): Swap pitches and give one strength, one improvement.'],tools:['ai','w'],prompt:'Hi Chief, I have a pitch for the upcoming paper. My topic is [Your Topic].',del:'Formal story pitch paragraph + peer review form + screenshot of Playlab green light.'},
+  {n:3,time:'50 min',title:'The mock interview — asking the right questions',teks:'6B · 8D',obj:'Students learn open vs. closed questioning and conduct a 5-minute mock interview using Gemini Live.',acts:['Question types mini-lesson (10 min): Closed vs. open vs. follow-up. Sort 10 sample questions.','Interview prep (10 min): Write 5 questions for your source. Evaluate them with the Editor\'s Desk.','Gemini Live mock interview (20 min): Give Gemini a character prompt and conduct the interview.','Debrief (10 min): What surprised you? What follow-up did you miss?'],tools:['ai','c'],prompt:'I am a student journalist doing a mock interview. I want you to act as [Source Persona]. Keep your answers realistic and brief.',del:'Interview notes (minimum 8 quotes or paraphrases) + interview reflection.'},
+  {n:4,time:'50 min',title:'Writing copy — the inverted pyramid in action',teks:'8B · 7D',obj:'Students draft a 400–600 word article using the inverted pyramid, then use AI copyediting for feedback.',acts:['Structure review (10 min): Diagram the inverted pyramid. Identify the 5 Ws in a model article.','Draft writing (25 min): P1 = lede. P2–3 = context/evidence. P4–5 = quotes. Final = least essential.','AI copyedit (10 min): Paste draft into Magic School with the copyediting prompt.','Revision (5 min): Implement at least 2 AI suggestions with margin notes explaining why.'],tools:['w'],prompt:'Act as an objective copyeditor. 1) Does it use the inverted pyramid? 2) Are transitions smooth? 3) Point out biased language. Do not rewrite it, just give bulleted feedback.',del:'400–600 word draft + annotated AI feedback (highlight 2 changes made and explain why).'},
+  {n:5,time:'50 min',title:'Publication day — design, layout & final edition',teks:'8C · 6A',obj:'Students design a newspaper section in Canva, create an original visual, and submit their final article.',acts:['Design principles (10 min): Analyze 2 newspaper layouts. Identify hierarchy, white space, rule lines.','Canva Magic Design (20 min): Use a newspaper template. Generate one political cartoon OR local ad.','Final edit (10 min): Proofread your article. Check: headline, byline, and pull quote are present.','Class publication assembly (10 min): Submit your section to The Samuell Sentinel.'],tools:['d','w'],prompt:'A black and white pen-and-ink style political cartoon showing [your subject] doing [action] to develop the theme of [your central theme].',del:'Final article (400–600 words) · Canva visual + rhetorical caption · 3-sentence reflection.'}
+];
+
+const rubricD=[
+  {lesson:1,title:'Newspaper anatomy',pts:20,cr:[{cat:'Structural ID',4:'Accurately labels all 8+ elements with precise terminology; annotations explain each element\'s purpose.',3:'Labels 6–7 elements correctly; most annotations explain function.',2:'Labels 4–5 elements; some annotations vague or missing.',1:'Fewer than 4 elements labeled.'},{cat:'Genre sort',4:'All 4 genres correctly identified with specific textual evidence.',3:'3 genres correctly identified with adequate evidence.',2:'2 genres identified; evidence weak.',1:'1 or fewer genres identified.'},{cat:'Exit ticket lede',4:'Lede answers 5 Ws in 2 clear, engaging sentences.',3:'Lede answers 4 Ws; mostly clear.',2:'Lede answers 3 Ws; vague or incomplete.',1:'Lede answers 2 or fewer Ws.'},{cat:'AI engagement',4:'Student asked a focused journalism question; explains what they learned.',3:'Student engaged meaningfully with the AI editor.',2:'Student engaged minimally; question was vague.',1:'No evidence of AI tool use.'}]},
+  {lesson:2,title:'Story pitch',pts:20,cr:[{cat:'Newsworthiness',4:'Pitch has clear community relevance, timeliness, and impact. Angle is specific and original.',3:'Story is relevant and reasonably newsworthy. Angle is clear.',2:'Some relevance but angle is generic or underdeveloped.',1:'Topic unclear or lacks newsworthiness.'},{cat:'Audience clarity',4:'Target reader precisely defined (age, knowledge, stake). Pitch explains why they\'d care.',3:'Target audience named and somewhat explained.',2:'Audience mentioned but not analyzed.',1:'No clear audience identified.'},{cat:'Interview questions',4:'3 strong open-ended questions that would yield rich, unexpected answers.',3:'3 questions; mostly open-ended.',2:'2–3 questions; some closed or leading.',1:'Fewer than 2 questions.'},{cat:'Peer review quality',4:'Feedback is specific, evidence-based, and actionable. Uses journalism vocabulary.',3:'Feedback is helpful and mostly specific.',2:'Feedback is general ("good job").',1:'Minimal or no substantive feedback.'}]},
+  {lesson:3,title:'Mock interview',pts:20,cr:[{cat:'Question quality',4:'5 strong open-ended questions; shows understanding of story angle and source perspective.',3:'4–5 questions; mostly open-ended.',2:'3 questions; mix of open and closed.',1:'Fewer than 3 questions, or mostly closed.'},{cat:'Interview notes',4:'8+ quotes or paraphrases; notes capture unexpected details and follow-up moments.',3:'6–7 quotes; notes organized.',2:'4–5 quotes; notes incomplete or disorganized.',1:'Fewer than 4 quotes.'},{cat:'Follow-up skill',4:'Notes show evidence of spontaneous follow-up questions beyond the original 5.',3:'Some follow-up evident in notes.',2:'Little evidence of follow-up.',1:'No follow-up evident.'},{cat:'Reflection',4:'Reflection identifies a specific missed opportunity and a concrete revision.',3:'Reflection honest and identifies one concrete revision.',2:'Reflection vague or generic.',1:'Reflection missing.'}]},
+  {lesson:4,title:'Article draft',pts:40,cr:[{cat:'Lede (5 Ws)',4:'Lede answers all 5 Ws in first 1–2 sentences. Engaging, clear, specific.',3:'Lede answers 4 Ws; mostly effective.',2:'Lede answers 3 Ws; missing a key element.',1:'Lede answers 2 or fewer Ws; buried lead.'},{cat:'Inverted pyramid',4:'Clear descending structure: most important → supporting → background → least essential.',3:'Structure mostly correct with 1–2 paragraphs out of order.',2:'Some evidence of structure; multiple paragraphs misplaced.',1:'Little to no evidence of inverted pyramid.'},{cat:'Evidence & quotes',4:'Integrates 2+ quotes from interview notes naturally; evidence supports every claim.',3:'Integrates 1–2 quotes; mostly accurate paraphrase.',2:'Evidence used but quotes dropped in without context.',1:'Little to no evidence or quotation.'},{cat:'Language & objectivity',4:'Language is clear, concise, and objective. No opinion words. Varied sentence structure.',3:'Mostly objective; 1–2 opinion words slip in.',2:'Some bias evident; language often vague.',1:'Language opinionated or unclear throughout.'},{cat:'AI feedback',4:'2+ AI suggestions implemented; margin notes explain each choice with journalistic reasoning.',3:'2 AI suggestions implemented; reasoning present.',2:'1 AI suggestion implemented; reasoning thin.',1:'No evidence of AI feedback used.'}]},
+  {lesson:5,title:'Final publication (summative)',pts:40,cr:[{cat:'Final article',4:'400–600 words; strong headline, byline, and pull quote; inverted pyramid clear; all feedback integrated.',3:'Within word count; headline and byline present; structure mostly sound.',2:'Under/over word count; missing one required element.',1:'Multiple required elements missing.'},{cat:'Visual element',4:'Canva visual is original, compelling, and directly connected to the article\'s argument.',3:'Visual connects to article; shows effort in design.',2:'Visual is generic or loosely connected.',1:'Visual missing or unrelated.'},{cat:'Rhetorical caption',4:'1-sentence caption names visual type, identifies rhetorical purpose, and explains how it achieves that purpose.',3:'Caption names type and purpose; explanation partial.',2:'Caption names the visual but doesn\'t explain purpose.',1:'Caption missing or just describes image.'},{cat:'Reflection',4:'3 sentences address all 3 prompts: how writing changed, hardest part, what they\'d do differently.',3:'3 sentences; 2 of 3 prompts addressed specifically.',2:'Reflection brief or generic.',1:'Reflection missing.'}]}
+];
+
+function showSec(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn&&btn.classList)btn.classList.add('active');
+  else document.querySelectorAll('.nb').forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');});
+  if(id==='tracker')renderTracker();
+}
+
+function buildLessons(){
+  const c=document.getElementById('lessonList');c.innerHTML='';
+  const tmap={ai:'<span class="pill p-ai">AI Editor</span>',w:'<span class="pill p-w">Text-to-Text</span>',c:'<span class="pill p-c">Gemini Live</span>',d:'<span class="pill p-d">Canva</span>'};
+  lessonD.forEach(l=>{
+    const isDone=done.has(l.n);
+    const pills=l.tools.map(t=>tmap[t]||'').join('');
+    const prmpt=l.prompt?`<h4>Prompt to use</h4><div style="background:var(--navy-light);border-left:3px solid var(--navy);padding:9px 12px;font-size:12px;font-style:italic;color:var(--navy-dark);line-height:1.55;margin-top:7px">"${l.prompt}"</div>`:'';
+    const mbtn=isDone?`<button class="btn" style="background:var(--green);cursor:default;margin-top:0" disabled>✓ Lesson ${l.n} complete</button>`:`<button class="btn grn" style="margin-top:0" onclick="markDone(${l.n})">Mark complete ✓</button>`;
+    c.innerHTML+=`<div class="lc${isDone?' dc':''}" id="lc${l.n}">
+      <div class="lh" onclick="togL(${l.n})">
+        <div class="ln">${l.n}</div>
+        <div class="lm"><div class="lb">Lesson ${l.n} · ${l.time}</div><h3>${l.title}</h3><div class="tl">TEKS: ${l.teks}</div></div>
+        <div class="ltg" id="lt${l.n}">▼</div>
+      </div>
+      <div class="lbd" id="lb${l.n}">
+        <h4>Objective</h4><p>${l.obj}</p>
+        <h4>Activities</h4><ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul>
+        <h4>AI tools this lesson</h4>${pills}
+        ${prmpt}
+        <h4>Deliverable</h4><div class="dv"><div class="dvl">Turn in</div><p>${l.del}</p></div>
+        <div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--light-rule);padding-top:13px">
+          <button class="btn out" style="margin-top:0" onclick="openMo('outline',${l.n})">📋 Lesson Outline</button>
+          <button class="btn gold" style="margin-top:0" onclick="openMo('instrs',${l.n})">📌 Student Instructions</button>
+          <div style="flex:1"></div>
+          ${mbtn}
+        </div>
+      </div>
+    </div>`;
+  });
+  updProg();
+}
+
+function togL(n){
+  const b=document.getElementById('lb'+n),t=document.getElementById('lt'+n),c=document.getElementById('lc'+n);
+  const open=b.classList.contains('open');
+  document.querySelectorAll('.lbd').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.ltg').forEach(x=>x.textContent='▼');
+  document.querySelectorAll('.lc').forEach(x=>{if(!x.classList.contains('dc'))x.classList.remove('ac');});
+  if(!open){b.classList.add('open');t.textContent='▲';if(!c.classList.contains('dc'))c.classList.add('ac');}
+}
+
+function markDone(n){
+  done.add(n);
+  try{localStorage.setItem('s_done',JSON.stringify([...done]))}catch(e){}
+  buildLessons();
+}
+
+function updProg(){
+  const p=Math.round((done.size/5)*100);
+  document.getElementById('pbf').style.width=p+'%';
+  document.getElementById('pbp').textContent=p+'%';
+  document.getElementById('pbt').textContent=done.size+' of 5 lessons complete';
+}
+
+function openMo(type,n){
+  const ltitles=['','Newspaper Anatomy & The Journalistic Eye','Story Pitching & Finding Your Angle','The Mock Interview','Writing Copy: The Inverted Pyramid','Publication: Design & Layout'];
+  document.getElementById('mTag').textContent='Lesson '+n+' — '+ltitles[n];
+  if(type==='outline'){
+    document.getElementById('mTitle').textContent='Lesson Outline';
+    const d=outlines[n];
+    const thtml=d.teks.map(t=>`<span class="ttag">${t.split(':')[0]}</span> ${t.split(':').slice(1).join(':')}<br>`).join('');
+    document.getElementById('mBody').innerHTML=`<h4>Focus TEKS</h4><p style="line-height:2.2">${thtml}</p><h4>Learning Objective</h4><p>${d.obj}</p><h4>Student Success Criteria</h4><div class="sbox">${d.suc}</div><h4>Assessment / DOL</h4><div class="dbox">${d.dol}</div>`;
+  }else{
+    document.getElementById('mTitle').textContent='Student Instructions';
+    const d=instrs[n];
+    const sh=d.steps.map((s,i)=>`<div class="srow"><span class="snum">${i+1}</span><p>${s}</p></div>`).join('');
+    const th=d.tool?`<h4>AI Tool</h4><p style="font-weight:500;color:var(--navy)">${d.tool}</p>`:'<h4>AI Tool</h4><p>No AI tool for this lesson — foundational knowledge day!</p>';
+    const ph=d.prompt?`<h4>Use This Prompt</h4><div class="psamp">${d.prompt}</div>`:'';
+    const ch=d.ch?`<h4>The Challenge</h4><div class="dbox"><strong>⚡ </strong>${d.ch}</div>`:'';
+    document.getElementById('mBody').innerHTML=`${th}<h4>Overview</h4><p>${d.intro}</p><h4>Step-by-Step Instructions</h4>${sh}${ph}${ch}`;
+  }
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeMo(e){if(e.target===document.getElementById('modal'))closeMoD();}
+function closeMoD(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+
+function buildRubric(){
+  const tabs=document.getElementById('rtabs'),panels=document.getElementById('rpanels');
+  tabs.innerHTML='';panels.innerHTML='';
+  rubricD.forEach((r,i)=>{
+    tabs.innerHTML+=`<button class="rtab${i===0?' active':''}" onclick="showR(${i},this)">Lesson ${r.lesson}</button>`;
+    const rows=r.cr.map(c=>`<tr><td style="font-weight:500;min-width:100px">${c.cat}</td><td class="s4">${c[4]}</td><td class="s3">${c[3]}</td><td class="s2">${c[2]}</td><td class="s1">${c[1]}</td></tr>`).join('');
+    panels.innerHTML+=`<div class="rp${i===0?' active':''}" id="rp${i}">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:11px;font-style:italic">Lesson ${r.lesson}: ${r.title}</p>
+      <div style="overflow-x:auto"><table class="rt"><thead><tr>
+        <th style="width:120px">Criteria</th>
+        <th style="width:25%"><span class="pb2 g">4 — Exceeds</span></th>
+        <th style="width:25%"><span class="pb2 go">3 — Meets</span></th>
+        <th style="width:20%"><span class="pb2 b">2 — Approaching</span></th>
+        <th style="width:20%"><span class="pb2 r">1 — Beginning</span></th>
+      </tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="rtot"><span>Total points possible</span><span class="rp2">${r.pts} pts</span></div>
+    </div>`;
+  });
+}
+
+function showR(i,btn){
+  document.querySelectorAll('.rp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('rp'+i).classList.add('active');btn.classList.add('active');
+}
+
+function renderTracker(){
+  const list=document.getElementById('artList');
+  document.getElementById('tst').textContent=arts.length;
+  document.getElementById('tsd').textContent=arts.filter(a=>a.s==='draft').length;
+  document.getElementById('tsr').textContent=arts.filter(a=>a.s==='review').length;
+  document.getElementById('tsc').textContent=arts.filter(a=>a.s==='complete').length;
+  const sl={draft:'In draft',review:'In review',complete:'Complete'};
+  const sc={draft:'sd',review:'sr',complete:'sc'};
+  if(!arts.length){list.innerHTML='<div style="border:1px dashed var(--card-border);padding:24px;text-align:center;color:var(--muted);font-style:italic;font-size:13px;margin-bottom:11px">No articles logged yet. Click "+ Log a new article" to start.</div>';return;}
+  list.innerHTML=arts.map((a,i)=>`<div class="ac2">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:6px">
+      <div><div class="act">${a.t||'Untitled'}</div><div class="acm">${a.l||'—'} · ${a.g||'Genre TBD'} · ${a.d}</div></div>
+      <span class="sb ${sc[a.s]}">${sl[a.s]}</span>
+    </div>
+    ${a.n?`<div class="acn">${a.n}</div>`:''}
+    <div class="acas">
+      ${a.s!=='complete'?`<button class="acb" onclick="updArt(${i})">Update status</button>`:''}
+      <button class="acb pr" onclick="showSec('submit',document.querySelectorAll('.nb')[5])">Submit</button>
+      <button class="acb" onclick="delArt(${i})" style="color:#a32d2d;border-color:#a32d2d">Remove</button>
+    </div>
+  </div>`).join('');
+}
+
+function toggleAF(){document.getElementById('addForm').classList.toggle('open');}
+
+function saveArt(){
+  const t=document.getElementById('af-t').value.trim();
+  if(!t){alert('Please enter a headline or working title.');return;}
+  arts.push({t,l:document.getElementById('af-l').value,g:document.getElementById('af-g').value,s:document.getElementById('af-s').value,n:document.getElementById('af-n').value.trim(),d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});
+  try{localStorage.setItem('s_arts',JSON.stringify(arts))}catch(e){}
+  ['af-t','af-n'].forEach(id=>document.getElementById(id).value='');
+  ['af-l','af-g'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('af-s').value='draft';
+  document.getElementById('addForm').classList.remove('open');
+  renderTracker();
+}
+
+function updArt(i){
+  const seq=['draft','review','complete'];
+  arts[i].s=seq[(seq.indexOf(arts[i].s)+1)%seq.length];
+  try{localStorage.setItem('s_arts',JSON.stringify(arts))}catch(e){}
+  renderTracker();
+}
+
+function delArt(i){
+  if(!confirm('Remove this article from your tracker?'))return;
+  arts.splice(i,1);
+  try{localStorage.setItem('s_arts',JSON.stringify(arts))}catch(e){}
+  renderTracker();
+}
+
+function wc(el,id,max){
+  const w=el.value.trim().split(/\s+/).filter(Boolean).length;
+  const e=document.getElementById(id);
+  e.textContent=w+' / '+max+' words';
+  e.style.color=w>max?'#a32d2d':'var(--muted)';
+}
+
+function doSubmit(){
+  if(!['c1','c2','c3','c4','c5','c6'].every(id=>document.getElementById(id).checked)){alert('Please complete all 6 checklist items before submitting.');return;}
+  if(!document.getElementById('sf-n').value.trim()){alert('Please enter your name.');return;}
+  if(!document.getElementById('sf-a').value.trim()){alert('Please paste your article text.');return;}
+  document.getElementById('subForm').style.display='none';
+  document.getElementById('subSucc').style.display='block';
+  window.open('https://classroom.google.com/c/ODU0MjEyMjU0OTA2/a/ODU0MjEyMzU4NzMz/details','_blank');
+}
+
+function resetSub(){
+  document.getElementById('subForm').style.display='block';
+  document.getElementById('subSucc').style.display='none';
+  ['sf-n','sf-h','sf-a','sf-v','sf-r'].forEach(id=>document.getElementById(id).value='');
+  ['c1','c2','c3','c4','c5','c6'].forEach(id=>document.getElementById(id).checked=false);
+  ['sf-p','sf-g','sf-l'].forEach(id=>document.getElementById(id).value='');
+}
+
+function updPhase(n){
+  curPh=Math.max(curPh,n);
+  for(let i=0;i<4;i++){const el=document.getElementById('ph'+i);if(!el)return;el.className='pp'+(i<curPh?' dp':i===curPh?' ap':'');}
+}
+
+function addMsg(role,text){
+  const m=document.getElementById('chatMsg');
+  const d=document.createElement('div');d.className='msg '+role;
+  const av=document.createElement('div');av.className='mav';av.textContent=role==='bot'?'E':'ME';
+  const b=document.createElement('div');b.className='bbl';b.innerHTML=text.replace(/\n/g,'<br>');
+  d.appendChild(av);d.appendChild(b);m.appendChild(d);m.scrollTop=m.scrollHeight;
+  const cnt=m.querySelectorAll('.msg').length;
+  if(cnt>=4)updPhase(1);if(cnt>=8)updPhase(2);if(cnt>=14)updPhase(3);
+}
+
+function showTyp(){
+  const m=document.getElementById('chatMsg');
+  const d=document.createElement('div');d.className='msg bot';d.id='typInd';
+  d.innerHTML='<div class="mav">E</div><div class="bbl"><div class="ti"><span></span><span></span><span></span></div></div>';
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+
+function remTyp(){const t=document.getElementById('typInd');if(t)t.remove();}
+
+async function sendChat(){
+  const inp=document.getElementById('chatIn');
+  const txt=inp.value.trim();
+  if(!txt||isTyp)return;
+  inp.value='';addMsg('user',txt);chatH.push({role:'user',content:txt});
+  isTyp=true;showTyp();
+  try{
+    const res=await fetch('http://localhost:3000/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:SYS,messages:chatH})});
+    const data=await res.json();remTyp();
+    const reply=data.content?.[0]?.text||'I need a moment. Please try again.';
+    chatH.push({role:'assistant',content:reply});addMsg('bot',reply);
+  }catch(e){remTyp();addMsg('bot','My connection dropped — please try again.');}
+  isTyp=false;
+}
+
+function sendStarter(t){document.getElementById('chatIn').value=t;sendChat();}
+
+buildLessons();buildRubric();renderTracker();
+</script>
